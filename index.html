@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WARDROVA — Menswear Picks</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#17140F;
+    --canvas:#EFE9DD;
+    --card:#1F1B14;
+    --ochre:#C89B3C;
+    --rust:#9A4B32;
+    --line:#3A362C;
+    --muted:#B7AF9E;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{
+    background:var(--ink);
+    color:var(--canvas);
+    font-family:'Inter', sans-serif;
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    padding:48px 18px 80px;
+  }
+  /* subtle woven texture */
+  body::before{
+    content:"";
+    position:fixed; inset:0;
+    background-image:
+      repeating-linear-gradient(0deg, rgba(239,233,221,0.02) 0px, rgba(239,233,221,0.02) 1px, transparent 1px, transparent 3px),
+      repeating-linear-gradient(90deg, rgba(239,233,221,0.02) 0px, rgba(239,233,221,0.02) 1px, transparent 1px, transparent 3px);
+    pointer-events:none;
+  }
+  .page{ width:100%; max-width:460px; position:relative; z-index:1; }
+
+  /* ---- Header ---- */
+  .header{ text-align:center; margin-bottom:40px; }
+  .avatar{
+    width:84px; height:84px; border-radius:50%;
+    background:linear-gradient(155deg, var(--ochre), var(--rust));
+    margin:0 auto 18px;
+    display:flex; align-items:center; justify-content:center;
+    font-family:'Bebas Neue', sans-serif;
+    font-size:34px; letter-spacing:1px; color:var(--ink);
+    border:3px solid var(--canvas);
+  }
+  .eyebrow{
+    font-family:'JetBrains Mono', monospace;
+    font-size:11px; letter-spacing:3px; text-transform:uppercase;
+    color:var(--ochre); margin-bottom:10px;
+  }
+  h1{
+    font-family:'Bebas Neue', sans-serif;
+    font-size:52px; letter-spacing:2px; line-height:0.95;
+    color:var(--canvas);
+  }
+  .bio{
+    color:var(--muted); font-size:14.5px; max-width:320px;
+    margin:12px auto 0; line-height:1.5;
+  }
+  .handle{
+    display:inline-block; margin-top:14px;
+    font-family:'JetBrains Mono', monospace; font-size:12.5px;
+    color:var(--canvas); border:1px solid var(--line);
+    padding:6px 14px; border-radius:20px;
+    text-decoration:none; transition:border-color .2s ease, color .2s ease;
+  }
+  .handle:hover{ border-color:var(--ochre); color:var(--ochre); }
+
+  /* ---- Section divider ---- */
+  .section-label{
+    display:flex; align-items:center; gap:12px;
+    font-family:'JetBrains Mono', monospace; font-size:11px;
+    letter-spacing:3px; text-transform:uppercase; color:var(--muted);
+    margin:36px 0 16px;
+  }
+  .section-label::after{
+    content:""; flex:1; height:1px;
+    background:repeating-linear-gradient(90deg, var(--line) 0 5px, transparent 5px 9px);
+  }
+
+  /* ---- Hangtag cards (signature element) ---- */
+  .tag-list{ display:flex; flex-direction:column; gap:16px; }
+
+  .tag{
+    position:relative;
+    display:flex; align-items:center; gap:16px;
+    background:var(--card);
+    border:1.5px dashed var(--line);
+    border-radius:4px;
+    padding:16px 18px 16px 22px;
+    text-decoration:none;
+    transition:transform .22s ease, border-color .22s ease, background .22s ease;
+  }
+  .tag:hover{
+    transform:translateX(4px) rotate(-0.4deg);
+    border-color:var(--ochre);
+    background:#241F17;
+  }
+  /* grommet hole */
+  .tag::before{
+    content:"";
+    position:absolute; left:8px; top:50%;
+    width:9px; height:9px; margin-top:-4.5px;
+    border-radius:50%;
+    background:var(--ink);
+    border:1.5px solid var(--muted);
+  }
+  .tag-icon{
+    flex-shrink:0; width:44px; height:44px;
+    color:var(--ochre);
+  }
+  .tag-body{ flex:1; min-width:0; }
+  .tag-cat{
+    font-family:'JetBrains Mono', monospace; font-size:10px;
+    letter-spacing:2px; text-transform:uppercase; color:var(--rust);
+    margin-bottom:3px;
+  }
+  .tag-name{
+    font-family:'Bebas Neue', sans-serif;
+    font-size:23px; letter-spacing:0.5px; color:var(--canvas);
+    line-height:1.05;
+  }
+  .tag-price{
+    font-family:'Inter', sans-serif; font-size:13px; color:var(--muted);
+    margin-top:4px;
+  }
+  .tag-cta{
+    flex-shrink:0;
+    font-family:'JetBrains Mono', monospace; font-size:10.5px;
+    letter-spacing:1px; text-transform:uppercase;
+    color:var(--ink); background:var(--ochre);
+    padding:8px 12px; border-radius:3px;
+    white-space:nowrap;
+  }
+
+  /* ---- Footer ---- */
+  footer{
+    margin-top:48px; text-align:center;
+    color:var(--muted); font-size:11.5px; line-height:1.7;
+  }
+  footer .stitch{
+    height:1px; margin-bottom:20px;
+    background:repeating-linear-gradient(90deg, var(--line) 0 5px, transparent 5px 9px);
+  }
+  footer a{ color:var(--ochre); text-decoration:none; }
+
+  @media (max-width:380px){
+    h1{ font-size:44px; }
+    .tag-name{ font-size:20px; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="header">
+    <div class="avatar">W</div>
+    <div class="eyebrow">Menswear Edit</div>
+    <h1>WARDROVA</h1>
+    <p class="bio">Pieces I actually wear, picked from Flipkart. Tap a tag, cop the fit.</p>
+    <a class="handle" href="https://instagram.com/wardrova" target="_blank" rel="noopener">@wardrova</a>
+  </div>
+
+  <div class="section-label">This Week's Picks</div>
+  <div class="tag-list" id="tagList"></div>
+
+  <footer>
+    <div class="stitch"></div>
+    As a Flipkart Affiliate, I earn from qualifying purchases —<br>no extra cost to you.
+    <br><a href="https://affiliate.flipkart.com" target="_blank" rel="noopener">affiliate.flipkart.com</a>
+  </footer>
+</div>
+
+<script>
+/* =========================================================
+   EDIT YOUR PRODUCTS HERE
+   - name, price, category: shown on the tag
+   - url: paste your Flipkart AFFILIATE deep link (not a plain product link)
+   - icon: one of "jacket" | "denim" | "sneaker" | "knit" | "watch" | "shirt"
+   Add/remove/reorder items freely — the page updates itself.
+   ========================================================= */
+const PRODUCTS = [
+  { category:"Outerwear",  name:"Bomber Jacket",     price:"₹1,899", icon:"jacket", url:"https://www.flipkart.com/" },
+  { category:"Denim",      name:"Slim Fit Jeans",    price:"₹1,299", icon:"denim",  url:"https://www.flipkart.com/" },
+  { category:"Footwear",   name:"Retro Sneakers",    price:"₹2,199", icon:"sneaker",url:"https://www.flipkart.com/" },
+  { category:"Knitwear",   name:"Crew Neck Sweater", price:"₹999",   icon:"knit",   url:"https://www.flipkart.com/" },
+  { category:"Formal",     name:"Oxford Shirt",      price:"₹849",   icon:"shirt",  url:"https://www.flipkart.com/" },
+  { category:"Accessories",name:"Chrono Watch",      price:"₹1,499", icon:"watch",  url:"https://www.flipkart.com/" }
+];
+
+const ICONS = {
+  jacket:  '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M17 8l7 5 7-5 7 6-4 5v20H14V19l-4-5z"/><path d="M24 13v26M17 8l-3 6M31 8l3 6"/></svg>',
+  denim:   '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M15 6h18l1 12-3 24h-6l-1-20-1 20h-6l-3-24z"/><path d="M24 6v14M18 10h5M25 10h5"/></svg>',
+  sneaker: '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 30c4-1 6-3 9-6l5-5c2 3 5 5 9 5h11c3 0 4 2 4 5v3H6z"/><path d="M15 19l4 4M20 15l4 4M25 12l3 4"/></svg>',
+  knit:    '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M15 8l9 4 9-4 6 8-5 4v20H14V20l-5-4z"/><path d="M12 22l7-3M36 22l-7-3M19 18v18M29 18v18"/></svg>',
+  shirt:   '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M17 7l7 4 7-4 6 6-4 5-3-2v22H18V16l-3 2-4-5z"/><path d="M24 11v4"/></svg>',
+  watch:   '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="15" y="16" width="18" height="16" rx="3"/><circle cx="24" cy="24" r="5"/><path d="M19 9h10l-1 7H20zM19 39h10l-1-7H20z"/></svg>'
+};
+
+const list = document.getElementById('tagList');
+PRODUCTS.forEach(p => {
+  const a = document.createElement('a');
+  a.className = 'tag';
+  a.href = p.url;
+  a.target = '_blank';
+  a.rel = 'noopener sponsored nofollow';
+  a.innerHTML = `
+    <span class="tag-icon">${ICONS[p.icon] || ''}</span>
+    <span class="tag-body">
+      <div class="tag-cat">${p.category}</div>
+      <div class="tag-name">${p.name}</div>
+      <div class="tag-price">${p.price}</div>
+    </span>
+    <span class="tag-cta">Shop →</span>
+  `;
+  list.appendChild(a);
+});
+</script>
+</body>
+</html>
